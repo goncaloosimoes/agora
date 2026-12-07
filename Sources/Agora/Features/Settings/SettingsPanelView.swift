@@ -5,6 +5,7 @@ struct SettingsPanelView: View {
     let onConfigurationChange: (TimerConfiguration) -> Void
 
     @AppStorage(PreferenceKey.showsTimeInMenuBar) private var showsTimeInMenuBar = true
+    @AppStorage(PreferenceKey.launchAtLogin) private var launchAtLogin = true
     @AppStorage(PreferenceKey.focusTheme) private var themeRawValue = FocusTheme.coral.rawValue
     @AppStorage(PreferenceKey.autoStartsNextSession) private var autoStartsNextSession = false
     @AppStorage(PreferenceKey.focusMinutes) private var focusMinutes = 25
@@ -41,6 +42,7 @@ struct SettingsPanelView: View {
                 VStack(alignment: .leading, spacing: 14) {
                     timerCard
                     autoStartCard
+                    startupCard
                     menuBarCard
                     appearanceCard
                     privacyRow
@@ -57,6 +59,9 @@ struct SettingsPanelView: View {
         .frame(width: 360, height: 478)
         .onChange(of: draftConfiguration) { _, newValue in
             onConfigurationChange(newValue)
+        }
+        .onChange(of: launchAtLogin) { _, isEnabled in
+            LaunchAtLoginService.setEnabled(isEnabled)
         }
     }
 
@@ -134,6 +139,17 @@ struct SettingsPanelView: View {
             description: "Automatically alternate between focus and break when a session ends.",
             isOn: $autoStartsNextSession,
             accessibilityLabel: "Automatically start the next session"
+        )
+    }
+
+    private var startupCard: some View {
+        settingCard(
+            section: "GENERAL",
+            icon: "power",
+            title: "Launch at login",
+            description: "Open Agora automatically when you log in.",
+            isOn: $launchAtLogin,
+            accessibilityLabel: "Launch Agora at login"
         )
     }
 

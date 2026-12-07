@@ -7,6 +7,7 @@ struct AgoraApp: App {
     init() {
         UserDefaults.standard.register(defaults: [
             PreferenceKey.showsTimeInMenuBar: true,
+            PreferenceKey.launchAtLogin: true,
             PreferenceKey.focusTheme: FocusTheme.green.rawValue,
             PreferenceKey.autoStartsNextSession: true,
             PreferenceKey.focusMinutes: 30,

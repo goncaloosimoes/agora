@@ -10,6 +10,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         NSApp.setActivationPolicy(.accessory)
         NSApp.appearance = NSAppearance(named: .darkAqua)
 
+        LaunchAtLoginService.syncWithPreference()
+
         let notificationService = SessionNotificationService()
         notificationService.requestAuthorization()
         self.sessionNotificationService = notificationService
