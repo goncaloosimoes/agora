@@ -26,7 +26,6 @@ final class StatusBarPopoverController: NSObject, NSWindowDelegate {
     private var transitionGeneration = 0
     private var currentTargetFrame = NSRect(origin: .zero, size: panelSize)
     private var outsideClickMonitor: Any?
-    private var defaultsObserverTask: Task<Void, Never>?
 
     init(viewModel: TimerViewModel) {
         self.viewModel = viewModel
@@ -175,11 +174,13 @@ final class StatusBarPopoverController: NSObject, NSWindowDelegate {
     }
 
     private func observeMenuBarPreference() {
-        defaultsObserverTask?.cancel()
-        defaultsObserverTask = Task { @MainActor [weak self] in
-            for await _ in NotificationCenter.default.notifications(named: UserDefaults.didChangeNotification) {
-                guard let self else { break }
-                self.updateStatusButton()
+        NotificationCenter.default.addObserver(
+            forName: UserDefaults.didChangeNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            MainActor.assumeIsolated {
+                self?.updateStatusButton()
             }
         }
     }
