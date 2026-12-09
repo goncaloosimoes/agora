@@ -28,7 +28,11 @@ Built with SwiftUI and AppKit · macOS 14+ · Swift 6 · Local-only · Zero depe
 
 ### Homebrew
 
+Homebrew 7+ requires trusting third-party taps before loading a cask:
+
 ```sh
+brew tap goncaloosimoes/tap
+brew trust --cask goncaloosimoes/tap/agora
 brew install --cask goncaloosimoes/tap/agora
 ```
 
@@ -61,7 +65,7 @@ git tag v1.1.0
 git push origin v1.1.0
 ```
 
-The release workflow publishes `Agora-<version>.zip` on GitHub Releases and updates `Casks/agora.rb` in `goncaloosimoes/homebrew-tap` when the `TAP_GITHUB_TOKEN` secret is set.
+The release workflow publishes `Agora-<version>.zip` on GitHub Releases. When the `TAP_GITHUB_TOKEN` secret is set it also updates `Casks/agora.rb` immediately; otherwise the tap's scheduled workflow picks up the latest release within a day.
 
 ## Controls & Shortcuts
 
