@@ -24,9 +24,19 @@ Built with SwiftUI and AppKit · macOS 14+ · Swift 6 · Local-only · Zero depe
 - **Five accent themes** — Switch live between Green, Coral, Purple, Blue, and Red across the dial, controls, cycle markers, and backdrop.
 - **Private by design** — Everything stays on your Mac. No accounts, analytics, or network access.
 
-## Quick Start
+## Install
 
-### Build & launch
+### Homebrew
+
+```sh
+brew install --cask goncaloosimoes/tap/agora
+```
+
+Upgrade with `brew upgrade --cask agora` and uninstall with `brew uninstall --cask agora`. Add `--zap` to also remove preferences and session history.
+
+The app is ad-hoc signed (not notarized). Homebrew installs it without the quarantine attribute, so it opens normally.
+
+### Build from source
 
 ```sh
 ./Scripts/run.sh
@@ -34,15 +44,24 @@ Built with SwiftUI and AppKit · macOS 14+ · Swift 6 · Local-only · Zero depe
 
 Builds `dist/Agora.app` and opens it in the menu bar.
 
-### Build only
-
 ```sh
-./Scripts/build-app.sh debug
-# or
-./Scripts/build-app.sh release
+./Scripts/build-app.sh debug   # development build
+./Scripts/build-app.sh release # release build
+UNIVERSAL=1 ./Scripts/build-app.sh release # universal (arm64 + x86_64)
 ```
 
 You can also open `Package.swift` in Xcode and run the `Agora` scheme.
+
+## Releasing
+
+Push a tag to automatically build, publish and update the Homebrew cask:
+
+```sh
+git tag v1.1.0
+git push origin v1.1.0
+```
+
+The release workflow publishes `Agora-<version>.zip` on GitHub Releases and updates `Casks/agora.rb` in `goncaloosimoes/homebrew-tap` when the `TAP_GITHUB_TOKEN` secret is set.
 
 ## Controls & Shortcuts
 
